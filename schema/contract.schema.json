@@ -1,0 +1,545 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AskRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "title": "AskRequest",
+      "type": "object"
+    },
+    "AskResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "spec": {
+          "$ref": "#/$defs/UiSpec"
+        },
+        "meta": {
+          "$ref": "#/$defs/GenerationMeta"
+        }
+      },
+      "required": [
+        "spec",
+        "meta"
+      ],
+      "title": "AskResponse",
+      "type": "object"
+    },
+    "ChartBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "chart",
+          "default": "chart",
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "chart_type": {
+          "enum": [
+            "bar",
+            "line",
+            "pie"
+          ],
+          "title": "Chart Type",
+          "type": "string"
+        },
+        "x_label": {
+          "title": "X Label",
+          "type": "string"
+        },
+        "y_label": {
+          "title": "Y Label",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "currency",
+            "number",
+            "percent"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/ChartPoint"
+          },
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "chart_type",
+        "x_label",
+        "y_label",
+        "format",
+        "points"
+      ],
+      "title": "ChartBlock",
+      "type": "object"
+    },
+    "ChartPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "title": "ChartPoint",
+      "type": "object"
+    },
+    "ExploreRequest": {
+      "additionalProperties": false,
+      "description": "Submission of an interactive form block; keys match ``ExploreField``.",
+      "properties": {
+        "metric": {
+          "default": "revenue",
+          "enum": [
+            "revenue",
+            "units",
+            "orders",
+            "average_order_value"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "group_by": {
+          "default": "month",
+          "enum": [
+            "month",
+            "region",
+            "category",
+            "product",
+            "channel"
+          ],
+          "title": "Group By",
+          "type": "string"
+        },
+        "region": {
+          "default": "all",
+          "maxLength": 60,
+          "title": "Region",
+          "type": "string"
+        },
+        "category": {
+          "default": "all",
+          "maxLength": 60,
+          "title": "Category",
+          "type": "string"
+        },
+        "channel": {
+          "default": "all",
+          "maxLength": 60,
+          "title": "Channel",
+          "type": "string"
+        },
+        "view": {
+          "default": "chart",
+          "enum": [
+            "chart",
+            "table"
+          ],
+          "title": "View",
+          "type": "string"
+        }
+      },
+      "title": "ExploreRequest",
+      "type": "object"
+    },
+    "FormBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "form",
+          "default": "form",
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/FormField"
+          },
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        },
+        "submit_label": {
+          "title": "Submit Label",
+          "type": "string"
+        },
+        "result_view": {
+          "enum": [
+            "chart",
+            "table"
+          ],
+          "title": "Result View",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "description",
+        "fields",
+        "submit_label",
+        "result_view"
+      ],
+      "title": "FormBlock",
+      "type": "object"
+    },
+    "FormField": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "metric",
+            "group_by",
+            "region",
+            "category",
+            "channel"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/SelectOption"
+          },
+          "minItems": 1,
+          "title": "Options",
+          "type": "array"
+        },
+        "default": {
+          "type": "string",
+          "title": "Default"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "options",
+        "default"
+      ],
+      "title": "FormField",
+      "type": "object"
+    },
+    "GenerationMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "attempts": {
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "repaired": {
+          "title": "Repaired",
+          "type": "boolean"
+        },
+        "fallback": {
+          "title": "Fallback",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "provider",
+        "attempts",
+        "repaired",
+        "fallback"
+      ],
+      "title": "GenerationMeta",
+      "type": "object"
+    },
+    "KpiBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "kpi",
+          "default": "kpi",
+          "title": "Type",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "format": {
+          "enum": [
+            "currency",
+            "number",
+            "percent"
+          ],
+          "title": "Format",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "label",
+        "value",
+        "format"
+      ],
+      "title": "KpiBlock",
+      "type": "object"
+    },
+    "SelectOption": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "title": "SelectOption",
+      "type": "object"
+    },
+    "Suggestions": {
+      "additionalProperties": false,
+      "properties": {
+        "questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "questions"
+      ],
+      "title": "Suggestions",
+      "type": "object"
+    },
+    "TableBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "table",
+          "default": "table",
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/TableColumn"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "type": "object"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "filterable": {
+          "title": "Filterable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "columns",
+        "rows",
+        "filterable"
+      ],
+      "title": "TableBlock",
+      "type": "object"
+    },
+    "TableColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "format": {
+          "anyOf": [
+            {
+              "enum": [
+                "currency",
+                "number",
+                "percent"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Format"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "format"
+      ],
+      "title": "TableColumn",
+      "type": "object"
+    },
+    "TextBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "text",
+          "default": "text",
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "content"
+      ],
+      "title": "TextBlock",
+      "type": "object"
+    },
+    "UiSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "blocks": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "chart": "#/$defs/ChartBlock",
+                "form": "#/$defs/FormBlock",
+                "kpi": "#/$defs/KpiBlock",
+                "table": "#/$defs/TableBlock",
+                "text": "#/$defs/TextBlock"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/TextBlock"
+              },
+              {
+                "$ref": "#/$defs/KpiBlock"
+              },
+              {
+                "$ref": "#/$defs/ChartBlock"
+              },
+              {
+                "$ref": "#/$defs/TableBlock"
+              },
+              {
+                "$ref": "#/$defs/FormBlock"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Blocks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "blocks"
+      ],
+      "title": "UiSpec",
+      "type": "object"
+    }
+  }
+}
