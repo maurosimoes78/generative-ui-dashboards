@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "generative-ui-dashboards"
 version = "0.1.0"
 description = "A generative UI assistant that answers questions about sales data with typed dashboard components."
-readme = "../README.md"
 license = { text = "MIT" }
 authors = [{ name = "Mauro Simoes", email = "maurosimoes@hotmail.com" }]
 requires-python = ">=3.11"
