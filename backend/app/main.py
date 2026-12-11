@@ -16,11 +16,11 @@ from app.generation.service import ExploreService, GenerationSettings, UiGenerat
 from app.llm.base import LLMProvider
 from app.llm.factory import LLMSettings, create_provider
 from app.llm.fake import Vocabulary
+from app.schemas.base import FILTER_DIMENSIONS
 
 
 def vocabulary_of(repository: SalesRepository) -> Vocabulary:
-    return {dim: repository.vocabulary(dim) for dim in ("region", "category", "product",
-                                                         "channel")}
+    return {dimension: repository.vocabulary(dimension) for dimension in FILTER_DIMENSIONS}
 
 
 async def _query_error_handler(request: Request, exc: Exception) -> JSONResponse:

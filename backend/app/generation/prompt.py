@@ -5,9 +5,8 @@ from collections.abc import Sequence
 
 from app.data.engine import QueryEngine
 from app.llm.base import ChatMessage
+from app.schemas.base import FILTER_DIMENSIONS
 from app.schemas.plan import UiPlan
-
-_FILTER_DIMENSIONS = ("region", "category", "product", "channel")
 
 _INSTRUCTIONS = """\
 You are a dashboard designer for a sales analytics app. Answer the user's question
@@ -53,6 +52,6 @@ class PromptBuilder:
         schema = json.dumps(UiPlan.model_json_schema(), separators=(",", ":"))
         vocabulary = "\n".join(
             f"- {dimension}: {', '.join(engine.vocabulary(dimension))}"
-            for dimension in _FILTER_DIMENSIONS
+            for dimension in FILTER_DIMENSIONS
         )
         return f"{_INSTRUCTIONS}\nKnown values:\n{vocabulary}\n\nJSON Schema:\n{schema}"

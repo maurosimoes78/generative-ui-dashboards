@@ -1,6 +1,6 @@
 """Shared base model and vocabulary types."""
 
-from typing import Literal
+from typing import Literal, get_args
 
 from pydantic import BaseModel, ConfigDict
 
@@ -19,6 +19,7 @@ class StrictModel(BaseModel):
 Metric = Literal["revenue", "units", "orders", "average_order_value"]
 Dimension = Literal["month", "region", "category", "product", "channel"]
 FilterDimension = Literal["region", "category", "product", "channel"]
+FILTER_DIMENSIONS: tuple[FilterDimension, ...] = get_args(FilterDimension)
 ValueFormat = Literal["currency", "number", "percent"]
 ChartType = Literal["bar", "line", "pie"]
 ResultView = Literal["chart", "table"]
